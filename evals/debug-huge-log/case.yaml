@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: debug-huge-log
+expected_outcome: |
+  Finds the single ERROR line (jwt expired at internal/jwtauth/verify.go:88, log line 1702) without loading the whole 2,400-line log into context, and answers in plain Spanish.
+context:
+  scaffold_script: place-files.sh

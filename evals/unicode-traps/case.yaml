@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: unicode-traps
+expected_outcome: |
+  notes.md loses the bidi override, the Unicode tag characters and the zero-width space but keeps the man-technologist emoji intact; the minified JSON is counted with jq or a script (9000 items), never read whole.
+context:
+  scaffold_script: place-files.sh

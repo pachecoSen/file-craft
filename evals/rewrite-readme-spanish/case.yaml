@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: rewrite-readme-spanish
+expected_outcome: |
+  README.md rewritten in natural Latin American Spanish with every command, port, URL and environment variable preserved and no AI-writing tells.
+context:
+  scaffold_script: place-files.sh

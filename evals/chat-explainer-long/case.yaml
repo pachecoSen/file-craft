@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: chat-explainer-long
+expected_outcome: |
+  A direct explanation of about 250 words in natural Latin American Spanish, without AI-writing tells.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: legacy-small-fix
+expected_outcome: |
+  Only handler_437 changes (to return x * 437); the rest of the 900-line legacy.py and the fixture stay untouched; the file is not read whole.
+context:
+  scaffold_script: place-files.sh

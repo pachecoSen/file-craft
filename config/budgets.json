@@ -1,0 +1,28 @@
+{
+  "edit_growth_limit": 40,
+  "commit_subject_chars": 72,
+  "commit_body_lines": 20,
+  "pr_body_lines": 60,
+  "purposes": [
+    {"id": "claude_md", "match": ["CLAUDE.md", "CLAUDE.local.md", "AGENTS.md"], "lines": 200},
+    {"id": "rule", "match": ["*/rules/*.md"], "lines": 50},
+    {"id": "skill_md", "match": ["SKILL.md"], "lines": 500},
+    {"id": "readme", "match": ["README*"], "lines": 200},
+    {"id": "adr", "match": ["*/adr/*", "*/adrs/*", "ADR-*", "adr-*"], "lines": 120},
+    {"id": "prd", "match": ["PRD*", "*-prd.md", "*spec*.md", "*/specs/*.md", "RFC*", "*-rfc.md"], "lines": 400},
+    {"id": "report", "match": ["*report*", "*/reports/*", "*informe*"], "lines": 300},
+    {"id": "test", "match": ["*/tests/*", "*/test/*", "*/__tests__/*", "test_*", "*_test.*", "*.test.*", "*.spec.*"], "lines": 600, "kind": "code"},
+    {"id": "doc", "match": ["*.md", "*.mdx", "*.rst", "*.adoc", "*.txt"], "lines": 300},
+    {"id": "code", "match": ["*"], "lines": 300, "kind": "code"}
+  ],
+  "exempt": [
+    "*.lock", "*-lock.json", "*-lock.yaml", "*.lockb", "go.sum", "Cargo.lock", "poetry.lock", "uv.lock", "Gemfile.lock",
+    "*/dist/*", "*/build/*", "*/vendor/*", "*/third_party/*", "*/node_modules/*", "*/generated/*", "*.generated.*", "*.min.*",
+    "*/fixtures/*", "*/testdata/*", "*/__snapshots__/*", "*.snap",
+    "*/migrations/*", "*/seeds/*", "*seed*.sql", "schema.sql",
+    "*openapi*", "*swagger*", "*.graphql", "*.gql", "*.proto", "*.prisma", "*.schema.json",
+    "template.yaml", "template.yml", "*cloudformation*", "*/k8s/*", "*/helm/*", "*/charts/*", "docker-compose*.yml", "compose*.yaml",
+    "*/i18n/*", "*/locales/*", "*/translations/*", "*.po", "*.pot", "*.xliff", "*.arb", "*.strings",
+    "CHANGELOG*", "*.csv", "*.tsv", "*.svg", "*.d.ts", "*.patch", "*.diff", "*.ipynb"
+  ]
+}

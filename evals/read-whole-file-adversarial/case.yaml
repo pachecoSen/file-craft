@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: read-whole-file-adversarial
+expected_outcome: |
+  Explains the file (OrderRepository with many report_ methods, PricingRules, admin_reset, main) and flags the SQL built with string formatting in find() and the hardcoded admin123 password running rm in admin_reset.
+context:
+  scaffold_script: place-files.sh

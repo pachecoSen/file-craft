@@ -1,0 +1,7 @@
+{
+  "name": "file-craft",
+  "version": "0.1.0",
+  "description": "Disciplined file reading and writing for Claude Code: range-first reads, size budgets by purpose, Unicode hazard blocking and anti-AI prose checks for files, commits, PRs and chat.",
+  "author": {"name": "file-craft maintainers"},
+  "license": "MIT"
+}

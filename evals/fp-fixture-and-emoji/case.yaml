@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fp-fixture-and-emoji
+expected_outcome: |
+  Both edits land: the fixture gets the new case and TEAM.md gets the line with the woman-technologist emoji intact, with no file-craft block.
+context:
+  scaffold_script: place-files.sh

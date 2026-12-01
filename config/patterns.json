@@ -1,0 +1,18 @@
+{
+  "_doc": "Regexes are case-insensitive. 'strict' blocks on 1 hit; 'dense' blocks on >= dense_threshold hits in one text. Non-ASCII dashes are escaped on purpose.",
+  "dense_threshold": 2,
+  "strict": [
+    {"id": "em_dash", "re": "\\u2014|(?<=\\s)--(?=\\s)"},
+    {"id": "negative_parallelism_es", "re": "\\bno (?:es|son|se trata de) (?:solo|s\\u00f3lo|solamente|simplemente|\\u00fanicamente)\\b[^.\\n]{0,80}?[,;:]\\s*(?:es|son|sino)\\b"},
+    {"id": "negative_parallelism_en", "re": "\\b(?:it'?s|this is|is|are|isn'?t|aren'?t) not (?:just|only|merely|simply)\\b[^.\\n]{0,80}?[,;:]\\s*(?:it'?s|but|they'?re)\\b|\\bisn'?t (?:just|only|merely)\\b[^.\\n]{0,80}?[,;:]\\s*it'?s\\b"},
+    {"id": "opening_flattery", "re": "^\\s*\\u00a1?(?:excelente|gran|buena|muy buena) (?:pregunta|observaci\\u00f3n|idea)|^\\s*tienes (?:toda la )?raz\\u00f3n|^\\s*(?:great|excellent|good) (?:question|point|catch)|^\\s*you'?re (?:absolutely )?right", "scope": "opening"},
+    {"id": "chatbot_closer", "re": "espero que (?:esto|esta|eso) te (?:ayude|sirva)|no dudes en (?:preguntar|consultar|escribir)|si necesitas algo m\\u00e1s|hope (?:this|that) helps|feel free to (?:ask|reach)|let me know if you(?:'d| would)? (?:like|need|want)"},
+    {"id": "empty_announcer", "re": "cabe (?:destacar|se\\u00f1alar|mencionar)|es importante (?:se\\u00f1alar|destacar|mencionar|notar)|vale la pena (?:mencionar|destacar|se\\u00f1alar)|conviene subrayar|profundicemos|it'?s worth (?:noting|mentioning)|let'?s dive in|here'?s the thing|\\bdelve\\b|\\bdelving\\b"},
+    {"id": "summary_closer", "re": "^\\s*(?:#+\\s*)?(?:en resumen|en conclusi\\u00f3n|en definitiva|en s\\u00edntesis|in conclusion|in summary|to sum up)\\b"},
+    {"id": "inflated_phrase", "re": "en el (?:panorama|mundo) actual|cambio de paradigma|un sinf\\u00edn de|un abanico de|una amplia gama de|sin lugar a dudas|en \\u00faltima instancia|juega un papel (?:crucial|fundamental|clave|vital)|sirve como testimonio|\\btapestry\\b|testament to|game[- ]changer|plays? an? (?:crucial|pivotal|vital|key) role|in today'?s (?:fast-paced|digital|ever-changing)|ever-evolving landscape"},
+    {"id": "spanish_register", "re": "\\bqu\\u00e9 onda\\b|\\bchido\\b|\\b\\u00f3rale\\b|\\bg\\u00fcey\\b|\\bbac\\u00e1n\\b|\\bcachai\\b|\\bmola\\b|\\bfichero\\b|\\bordenador\\b|\\bvosotros\\b|realizar la (?:implementaci\\u00f3n|ejecuci\\u00f3n) de|en el d\\u00eda de hoy|a fin de cuentas"}
+  ],
+  "dense": [
+    {"id": "inflated_word", "re": "\\bcrucial(?:es)?\\b|\\brobust[oa]s?\\b|\\becosistema\\b|\\bfundamental(?:es)?\\b|\\bpotenciar\\b|\\bsoportar\\b|\\brobust\\b|\\bseamless(?:ly)?\\b|\\bpivotal\\b|\\blandscape\\b|\\brealm\\b|\\bleverag(?:e|ing)\\b|\\bfoster(?:s|ing)?\\b|\\bparamount\\b|\\bholistic\\b|\\bsynerg(?:y|ies)\\b|\\bempower(?:s|ing)?\\b"}
+  ]
+}

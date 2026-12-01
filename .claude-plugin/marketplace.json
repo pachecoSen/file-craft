@@ -1,0 +1,7 @@
+{
+  "name": "file-craft",
+  "owner": {"name": "file-craft maintainers"},
+  "plugins": [
+    {"name": "file-craft", "source": "./", "description": "Range-first reads, size budgets, Unicode hazard blocking and anti-AI prose checks."}
+  ]
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: fp-telegraphic-code-reply
+expected_outcome: |
+  A short function plus one line of explanation, delivered without any file-craft block or forced rewrite.
