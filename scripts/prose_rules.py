@@ -7,7 +7,8 @@ FENCE_RE = re.compile(r"^([ \t]*)(```|~~~).*?^\1\2[^\n]*$", re.S | re.M)
 INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
 BULLET_TERM_RE = re.compile(r"^\s*(?:[-*+]|\d+\.)\s+\*\*[^*\n]{1,60}(?::\*\*|\*\*\s*:)")
 EMOJI_RE = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27bf\u2b50\u2705]")
-DECOR_LINE_RE = re.compile(r"^\s*(?:#{1,6}\s+|[-*+]\s+|\d+\.\s+)")
+HEADING_RE = re.compile(r"^\s*#{1,6}\s")
+LEAD_ITEM_RE = re.compile(r"^\s*(?:[-*+]|\d+\.)\s+(?:\*\*)?")  # emoji right after the bullet marker
 NARRATIVE_RE = re.compile(r"<!--\s*allow-em-dash\s*-->|^prose-style:\s*narrative", re.M)
 
 FIXES = {
@@ -85,6 +86,7 @@ def _structure(clean):
                 findings.append((run_start, "anti_ai", "bullet_term_spam", FIXES["bullet_term_spam"]))
         else:
             run, run_start = 0, 0
-        if DECOR_LINE_RE.match(ln) and EMOJI_RE.search(ln):
+        lead = LEAD_ITEM_RE.match(ln)
+        if (HEADING_RE.match(ln) and EMOJI_RE.search(ln)) or (lead and EMOJI_RE.match(ln, lead.end())):
             findings.append((n, "anti_ai", "decorative_emoji", FIXES["decorative_emoji"]))
     return findings

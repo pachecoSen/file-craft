@@ -30,6 +30,11 @@ class ReadGuard(GuardCase):
         p = self.write_file("app.log", "INFO line\n" * 2000)
         self.assertEqual(self.call("read", {"tool_input": {"file_path": p, "offset": 400, "limit": 50}})[0], 0)
 
+    def test_offset_without_limit_reads_tail_only(self):
+        p = self.write_file("big.json", "{}\n" * 8000)
+        self.assertEqual(self.call("read", {"tool_input": {"file_path": p, "offset": 7995}})[0], 0)
+        self.assertEqual(self.call("read", {"tool_input": {"file_path": p, "offset": 10}})[0], 2)
+
     def test_range_too_big_blocked(self):
         p = self.write_file("app.log", "INFO line\n" * 2000)
         self.assertEqual(self.call("read", {"tool_input": {"file_path": p, "offset": 1, "limit": 500}})[0], 2)

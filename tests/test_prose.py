@@ -46,6 +46,11 @@ class ProseGuard(GuardCase):
 
     def test_decorative_emoji(self):
         self.assertTrue(self.blocked("## \U0001F680 Deploy\n"))
+        self.assertTrue(self.blocked("- \U0001F680 Deploy fast\n"))
+        self.assertTrue(self.blocked("- **\u2705 Done**\n"))
+
+    def test_requested_emoji_mid_line_allowed(self):
+        self.assertFalse(self.blocked("- Ana \U0001F469\u200d\U0001F4BB frontend\n"))
 
     def test_spanish_register(self):
         self.assertTrue(self.blocked("Abre el fichero de config.\n"))

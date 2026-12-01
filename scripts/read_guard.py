@@ -59,13 +59,15 @@ def run(data):
     lines = text.splitlines()
     agent_type = (data.get("agent_type") or "").rsplit(":", 1)[-1]  # plugin agents arrive as "file-craft:file-scout"
     max_lines, max_bytes = _limits(path, agent_type)
-    limit, offset = ti.get("limit"), ti.get("offset") or 1
-    full = limit is None or bool(ti.get("allow_large"))
+    limit, offset = ti.get("limit"), ti.get("offset")
+    full = (limit is None and not offset) or bool(ti.get("allow_large"))
+    start = max(1, int(offset or 1))
     if full:
         window, start = lines, 1
     else:
-        start = max(1, int(offset))
-        window = lines[start - 1:start - 1 + int(limit)]
+        # offset without limit reads to the end of the file: judge it by what it actually returns
+        window = lines[start - 1:] if limit is None else lines[start - 1:start - 1 + int(limit)]
+        limit = len(window) if limit is None else limit
     reason = None
     if any(len(ln) > MINIFIED_LINE for ln in window):
         reason = f"minified or very long lines (>{MINIFIED_LINE} chars)"
